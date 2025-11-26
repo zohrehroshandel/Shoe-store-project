@@ -5,6 +5,8 @@ import { LoginPage } from './pages/login/login.js';
 import { SignupPage } from './pages/login/signup.js';
 import { HomePage } from './pages/home/home.js';
 import { ProductPage } from './pages/home/ProductPage.js';
+import { SearchPage } from './pages/search/searchPage.js';
+import { CartPage } from './pages/cart/cart.js';
 
 const app = document.getElementById("app");
 const pageContainer = document.createElement("div");
@@ -17,4 +19,6 @@ router.addRoute("/login", LoginPage);
 router.addRoute("/signup", SignupPage);
 router.addRoute("/home", HomePage);
 router.addRoute("/product/:id", ProductPage); 
+router.addRoute('/search',SearchPage);
+router.addRoute("/cart", CartPage);   
 router.init(pageContainer);

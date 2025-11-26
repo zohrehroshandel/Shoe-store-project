@@ -4,10 +4,10 @@ import { store } from "../../utils/store.js";
 
 function getGreeting() {
   const hour = new Date().getHours();
-  if (hour >= 5 && hour < 12) return " 👋 good morning";
-  if (hour >= 12 && hour < 17) return " 👋 good noon";
-  if (hour >= 17 && hour < 20) return " 👋 good eveninng";
-  return " 👋good night";
+  if (hour >= 5 && hour < 12) return "good morning 🖐️";
+  if (hour >= 12 && hour < 17) return "good noon 🖐️";
+  if (hour >= 17 && hour < 20) return "good evening 🖐️";
+  return " 👋 good night";
 }
 
 export function HomePage() {
@@ -29,12 +29,12 @@ export function HomePage() {
         children: [
           El({
             element: "h2",
-            className: "text-gray-600 ",
+            className: "text-gray-600",
             innerText: getGreeting(),
           }),
           El({
             element: "p",
-            className: "ml-2",
+            className: "",
             innerText: store.getState("currentUser")?.username || "guest",
           }),
         ],
@@ -52,32 +52,44 @@ export function HomePage() {
   container.appendChild(topBar);
 
   // سرچ‌بار
-  const searchWrapper = El({
-    element: "div",
-    className: "relative mb-6",
-    children: [
-      El({
-        element: "input",
-        type: "text",
-        placeholder: "Search",
-        className:
-          "w-full pl-10 pr-4 py-2 border border-gray-300 rounded-full shadow-sm focus:outline-none focus:ring-2 focus:ring-black",
-        eventListener: [
-          {
-            event: "focus",
-            callback: () => router.navigate("/search"),
-          },
-        ],
-      }),
-      El({
-        element: "img",
-        src: "search.png",
-        className: "w-5 h-5 absolute left-3 top-2.5",
-      }),
-    ],
-  });
-  container.appendChild(searchWrapper);
+const searchWrapper = El({
+  element: "div",
+  className: "relative mb-6",
+  children: [
+    // اینپوت سرچ
+    El({
+  element: "input",
+  type: "text",
+  placeholder: "Search",
+  className:
+    "w-full pl-10 pr-4 py-2 bg-gray-100 rounded-full focus:outline-none focus:ring-2 focus:ring-black",
+  eventListener: [
+    {
+      event: "focus", // وقتی کاربر روی اینپوت کلیک یا فوکوس کنه
+      callback: () => {
+        router.navigate("/search");
+      },
+    },
+  ],
+}),
+    // آیکن سرچ
+    El({
+  element: "img",
+  src: "search.png",
+  className: "w-5 h-5 absolute left-3 top-2.5 cursor-pointer",
+  eventListener: [
+    {
+      event: "click", // وقتی کاربر روی آیکن کلیک کنه
+      callback: () => {
+        router.navigate("/search");
+      },
+    },
+  ],
+})
+  ],
+});
 
+container.appendChild(searchWrapper);
   // برندها
   const brandsWrapper = El({
     element: "div",
@@ -103,26 +115,33 @@ export function HomePage() {
 
   // ناوبری پایین
   const navBar = El({
-    element: "div",
-    className:
-      "fixed bottom-0 left-0 right-0 bg-white flex justify-around py-2 shadow-md",
-    children: [
-      { label: "Home", icon: "home.png" },
-      { label: "Search", icon: "search.png" },
-      { label: "Orders", icon: "orders.png" },
-      { label: "Wallet", icon: "wallet.png" },
-      { label: "Profile", icon: "profile.png" },
-    ].map(({ label, icon }) =>
-      El({
-        element: "div",
-        className: "flex flex-col items-center text-xs text-gray-600 hover:text-black",
-        children: [
-          El({ element: "img", src: icon, className: "w-5 h-5 mb-1" }),
-          El({ element: "span", innerText: label }),
-        ],
-      })
-    ),
-  });
+  element: "div",
+  className:
+    "fixed bottom-0 left-0 right-0 bg-white flex justify-around py-2 shadow-md",
+  children: [
+    { label: "Home", icon: "home.png", route: "/home" },
+    { label: "cart", icon: "cart.png", route: "/cart" },
+    { label: "Orders", icon: "orders.png", route: "/orders" },
+    { label: "Wallet", icon: "wallet.png", route: "/wallet" },
+    { label: "Profile", icon: "profile.png", route: "/profile" },
+  ].map(({ label, icon, route }) =>
+    El({
+      element: "div",
+      className:
+        "flex flex-col items-center text-xs text-gray-600 hover:text-black cursor-pointer",
+      children: [
+        El({ element: "img", src: icon, className: "w-5 h-5 mb-1" }),
+        El({ element: "span", innerText: label }),
+      ],
+      eventListener: [
+        {
+          event: "click",
+          callback: () => router.navigate(route),
+        },
+      ],
+    })
+  ),
+});
   container.appendChild(navBar);
 
   // گرفتن دیتا از بک‌اند
@@ -151,13 +170,11 @@ export function HomePage() {
               callback: async () => {
                 // همه دکمه‌ها رو ریست کن
                 Array.from(brandsWrapper.children).forEach((btn) => {
-                  btn.className =
-                    "px-3 py-1 rounded-full border border-gray-700 font-semibold whitespace-nowrap hover:bg-black hover:text-white transition";
+                  btn.classList.remove("bg-black", "text-white", "shadow");
                 });
 
                 // دکمه انتخابی رو active کن
-                brandBtn.className =
-                  "px-3 py-1 rounded-full border border-gray-700 font-semibold whitespace-nowrap bg-black text-white shadow";
+                brandBtn.classList.add("bg-black", "text-white", "shadow");
 
                 // محصولات قبلی رو پاک کن
                 sneakersWrapper.innerHTML = "";
@@ -176,9 +193,9 @@ export function HomePage() {
                 );
 
                 const sneakersData = await resSneakers.json();
-                const items = sneakersData.data || [];
+                const sneakers = sneakersData.data || [];
 
-                items.forEach((item) => {
+                sneakers.forEach((item) => {
                   sneakersWrapper.appendChild(
                     El({
                       element: "div",
@@ -229,9 +246,9 @@ export function HomePage() {
         }
       );
       const sneakersData = await resSneakers.json();
-      const items = sneakersData.data || [];
+      const sneakers = sneakersData.data || [];
 
-      items.forEach((item) => {
+      sneakers.forEach((item) => {
         sneakersWrapper.appendChild(
           El({
             element: "div",
@@ -244,12 +261,12 @@ export function HomePage() {
               }),
               El({
                 element: "h3",
-                className: "text-xl font-bold mb-1",
+                className: "text-sm font-semibold mb-1",
                 innerText: item.name,
               }),
               El({
                 element: "p",
-                className: "text-[#152536]",
+                className: "text-[#152536] text-sm",
                 innerText: `$${item.price || "?"}`,
               }),
             ],

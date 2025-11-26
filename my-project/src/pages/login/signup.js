@@ -104,6 +104,7 @@ const signupBtn = El({
 
             if (data.token) {
               localStorage.setItem("authToken", data.token);
+              localStorage.setItem("isLoggedIn", "true"); // 👈 فلگ لاگین
               store.setState("currentUser", { username: payload.username });
               store.setState("isLoggedIn", true);
               router.navigate("/home");
@@ -130,6 +131,24 @@ const checkValid = () => {
 usernameInput.addEventListener("input", checkValid);
 passwordInput.addEventListener("input", checkValid);
 
+// لینک Login
+const loginLink = El({
+  element: "a",
+  innerText: "Already have an account? Login",
+  href: "/login",
+  className: "block text-center text-gray-500 text-sm mt-4 no-underline hover:text-black",
+  dataset: { link: true },
+  eventListener: [
+    {
+      event: "click",
+      callback: (e) => {
+        e.preventDefault();
+        router.navigate("/login");
+      },
+    },
+  ],
+});
+
 // کانتینر اصلی
 export function SignupPage() {
   return El({
@@ -147,7 +166,7 @@ export function SignupPage() {
             children: [
               El({
                 element: "img",
-                src: "../../../public/Vector 1 (4).png", // لوگو مثل Login
+                src: "Vector 1 (4).png", // لوگو مثل Login
                 className: "w-[54px] h-[81px]",
               }),
             ],
@@ -155,12 +174,12 @@ export function SignupPage() {
           El({
             element: "h2",
             className: "text-xl font-semibold text-center mb-6",
-            innerText: "Create a New Account",
+            innerText: "Signup To Your Account",
           }),
           El({
             element: "form",
             className: "space-y-4",
-            children: [usernameWrapper, passwordWrapper],
+            children: [usernameWrapper, passwordWrapper, loginLink],
           }),
         ],
       }),

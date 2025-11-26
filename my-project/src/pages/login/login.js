@@ -92,10 +92,10 @@ const signinBtn = El({
             });
 
             const data = await res.json();
-            console.log("Login response:", data); // 👈 اینجا لاگ می‌گیری
+            console.log("Login response:", data);  
 
             if (!res.ok) {
-              // 👇 پیام خطای واقعی سرور رو نشون بده
+              // پیام خطای واقعی سرور رو نشون بده
               alert(data.message || "Login failed. Please check your credentials.");
               return;
             }
@@ -105,6 +105,7 @@ const signinBtn = El({
               store.setState("currentUser", { username: usernameInput.value });
               store.setState("isLoggedIn", true);
               router.navigate("/home");
+             localStorage.setItem("isLoggedIn", "true");
             }
           } catch (error) {
             console.error("Login error:", error);

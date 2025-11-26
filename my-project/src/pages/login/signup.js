@@ -136,7 +136,7 @@ const loginLink = El({
   element: "a",
   innerText: "Already have an account? Login",
   href: "/login",
-  className: "block text-center text-gray-500 text-sm mt-4 no-underline hover:text-black",
+  className: "block text-center text-gray-800 text-sm mt-4 no-underline hover:text-black",
   dataset: { link: true },
   eventListener: [
     {

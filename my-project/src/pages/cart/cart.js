@@ -21,7 +21,7 @@ export async function CartPage() {
 					src: "back.png",
 					className: "w-6 h-6 cursor-pointer",
 					eventListener: [
-						{ event: "click", callback: () => router.navigate("/product") },
+						{ event: "click", callback: () => router.navigate("/home") },
 					],
 				}),
 				El({

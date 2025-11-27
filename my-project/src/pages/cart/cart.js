@@ -119,12 +119,14 @@ export async function CartPage() {
 					innerText: "Checkout  ->",
 					className:
 						"bg-black w-60 text-white px-5 py-3 shadow-md rounded-full",
-					eventListener: [
-						{
-							event: "click",
-							callback: () => alert("Checkout not implemented yet."),
-						},
-					],
+				 eventListener: [
+    {
+      event: "click",
+      callback: () => router.navigate("/checkout"),
+    },
+  ],
+
+
 				}),
 			],
 		});
@@ -209,7 +211,7 @@ export async function CartPage() {
 					El({
 						element: "img",
 						src: sneaker.imageURL,
-						className: "w-24 h-24 object-cover rounded",
+						className: "w-30 h-30 object-cover rounded",
 					}),
 					El({
 						element: "div",
@@ -451,7 +453,7 @@ export async function CartPage() {
 					element: "div",
 					className: "grid grid-cols-5 text-center py-2 text-xs text-gray-700",
 					children: [
-						navIcon("home.png", "Home", () => router.navigate("/")),
+						navIcon("home.png", "Home", () => router.navigate("/home")),
 						navIcon("cart.png", "Cart", () => router.navigate("/cart")),
 						navIcon("orders.png", "Orders", () => router.navigate("/orders")),
 						navIcon("wallet.png", "Wallet", () => router.navigate("/wallet")),

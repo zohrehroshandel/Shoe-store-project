@@ -92,16 +92,16 @@ const signinBtn = El({
             });
 
             const data = await res.json();
-            console.log("Login response:", data);  
+            console.log("Login response:", data);
 
             if (!res.ok) {
-              // / 👇 پیام خطای واقعی سرور رو نشون بده
               alert(data.message || "Login failed. Please check your credentials.");
               return;
             }
 
             if (data.token) {
               localStorage.setItem("authToken", data.token);
+              localStorage.setItem("skipOnboarding", "true"); // 👈 فلگ برای رد کردن انبوردینگ
               store.setState("currentUser", { username: usernameInput.value });
               store.setState("isLoggedIn", true);
               router.navigate("/home");

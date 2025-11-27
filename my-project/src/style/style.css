@@ -1,2 +1,4 @@
 @import "tailwindcss";
-
+input[type="radio"].custom-radio {
+  accent-color: black; /* 👈 رنگ انتخابی مشکی */
+}

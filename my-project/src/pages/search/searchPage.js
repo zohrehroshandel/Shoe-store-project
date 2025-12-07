@@ -80,9 +80,9 @@ export async function SearchPage(params) {
   });
   container.appendChild(searchBar);
 
-  // تاریخچه
+  // تاریخچه (همیشه نمایش داده می‌شود)
   let history = JSON.parse(localStorage.getItem("searchHistory") || "[]");
-  if (history.length && !rawQuery) {
+  if (history.length) {
     const historyBox = El({
       element: "div",
       className: "mb-6",
@@ -99,7 +99,7 @@ export async function SearchPage(params) {
             El({
               element: "button",
               innerText: "Clear All",
-              className: "text-xs  hover:underline",
+              className: "text-xs hover:underline",
               eventListener: [
                 {
                   event: "click",
@@ -171,7 +171,6 @@ export async function SearchPage(params) {
   }
 
   try {
-    // برندها Case-insensitive
     const knownBrands = ["NIKE", "ADIDAS", "PUMA", "REEBOK"];
     const isBrand = knownBrands.includes(rawQuery.toUpperCase());
 
@@ -246,7 +245,7 @@ export async function SearchPage(params) {
         children: products.map((item) =>
           El({
             element: "div",
-            className: " rounded-lg p-2 cursor-pointer hover:shadow-md",
+            className: "rounded-lg p-2 cursor-pointer hover:shadow-md",
             children: [
               El({
                 element: "img",

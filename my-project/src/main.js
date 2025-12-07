@@ -37,9 +37,9 @@ router.addRoute("/payment", PaymentPage);
 const skipOnboarding = localStorage.getItem("skipOnboarding");
 
 if (skipOnboarding === "true") {
-  router.navigate("/home");   // 👈 اگر قبلاً لاگین کرده، مستقیم بره به Home
+  router.navigate("/home");   //  اگر قبلاً لاگین کرده، مستقیم بره به Home
 } else {
-  router.navigate("/onboarding"); // 👈 اگر فلگ نبود، انبوردینگ نشون بده
+  router.navigate("/onboarding"); // 
 }
 
 router.init(pageContainer);

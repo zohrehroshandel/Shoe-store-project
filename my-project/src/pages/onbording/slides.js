@@ -86,7 +86,7 @@ setTimeout(() => {
       El({
         element: "p",
         innerText: "The best sneakers & shoes e-commerce app of the century for your fashion needs!",
-        className: "text-lg md:text-xl max-w-xl text-left mb-14 leading-relaxed",
+        className: "text-lg md:text-xl max-w-xl text-left mb-14 leading-relaxed font-bold",
       }),
     ],
   });
@@ -121,7 +121,7 @@ setTimeout(() => {
   const text = El({
     element: "p",
     innerText: "We provide high quality products just for you.",
-    className: "font-semibold leading-relaxed text-[32px] mb-6 text-center",
+    className: "font-semibold leading-relaxed text-[32px] mb-20 text-center",
   });
 
   const indicator = El({
@@ -130,7 +130,7 @@ setTimeout(() => {
     children: [0, 1, 2].map((i) =>
       El({
         element: "div",
-        className: `h-1 w-8 rounded-full ${i === 0 ? "bg-black" : "bg-black/30"}`,
+        className: `h-1 w-8 rounded-full mb-8 ${i === 0 ? "bg-black" : "bg-black/30"}`,
       })
     ),
   });
@@ -138,7 +138,7 @@ setTimeout(() => {
   const button = El({
     element: "button",
     innerText: "Next",
-    className: "bg-[#212529] text-white px-6 py-2 rounded-full mb-6 w-full lg:w-20",
+    className: "bg-[#212529] text-white px-6 py-3 font-medium rounded-full mb-6 w-full lg:w-20",
     eventListener: [
       {
         event: "click",
@@ -172,7 +172,7 @@ setTimeout(() => {
   const text = El({
     element: "p",
     innerText: "Your satisfaction is our number one priority.",
-    className: "font-semibold leading-relaxed text-[32px] mb-6 text-center",
+    className: "font-semibold leading-relaxed text-[32px] mb-20 text-center",
   });
 
   const indicator = El({
@@ -181,7 +181,7 @@ setTimeout(() => {
     children: [0, 1, 2].map((i) =>
       El({
         element: "div",
-        className: `h-1 w-8 rounded-full ${i === 1 ? "bg-black" : "bg-black/30"}`,
+        className: `h-1 w-8 rounded-full mb-8 ${i === 1 ? "bg-black" : "bg-black/30"}`,
       })
     ),
   });
@@ -189,7 +189,7 @@ setTimeout(() => {
   const button = El({
     element: "button",
     innerText: "Next",
-    className: "bg-[#212529] text-white px-6 py-2 rounded-full mb-6 w-full lg:w-20",
+    className: "bg-[#212529] text-white px-6 py-3 font-medium rounded-full mb-6 w-full lg:w-20",
     eventListener: [
       {
         event: "click",
@@ -223,7 +223,7 @@ setTimeout(() => {
   const text = El({
     element: "p",
     innerText: "Let’s fulfill your fashion needs with Shoea right now!",
-    className: "font-semibold leading-relaxed text-[32px] mb-6 text-center",
+    className: "font-semibold leading-relaxed text-[32px] mb-8 text-center",
   });
 
   const indicator = El({
@@ -232,7 +232,7 @@ setTimeout(() => {
     children: [0, 1, 2].map((i) =>
       El({
         element: "div",
-        className: `h-1 w-8 rounded-full ${i === 2 ? "bg-black" : "bg-black/30"}`,
+        className: `h-1 w-8 rounded-full mb-5 ${i === 2 ? "bg-black" : "bg-black/30"}`,
       })
     ),
   });
@@ -240,7 +240,7 @@ setTimeout(() => {
   const button = El({
     element: "button",
     innerText: "Get Started",
-    className: "bg-[#212529] text-white px-6 py-2 rounded-full mb-6 w-full lg:w-32",
+    className: "bg-[#212529] text-white px-6 py-3 font-medium rounded-full mb-6 w-full lg:w-32",
     eventListener: [
       {
         event: "click",

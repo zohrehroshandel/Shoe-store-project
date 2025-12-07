@@ -34,12 +34,12 @@ export async function CheckoutPage() {
     container.appendChild(
       El({
         element: "div",
-        className: "flex gap-4 items-center",
+        className: "flex gap-4 items-center mb-4",
         children: [
           El({
             element: "img",
             src: "back.png",
-            className: "w-6",
+            className: "w-6 cursor-pointer",
             eventListener: [
               { event: "click", callback: () => router.navigate("/cart") },
             ],
@@ -48,6 +48,65 @@ export async function CheckoutPage() {
             element: "div",
             innerText: "Checkout",
             className: "font-bold text-lg text-center",
+          }),
+        ],
+      })
+    );
+
+    // 👇 اولین چیز بعد از هدر: آدرس
+    container.appendChild(
+      El({
+        element: "div",
+        children: [
+          El({
+            element: "h3",
+            innerText: "Shipping Address",
+            className: "text-sm font-semibold mb-2",
+          }),
+          El({
+            element: "div",
+            className:
+              "bg-white rounded-lg shadow-sm p-4 flex justify-between items-center cursor-pointer",
+            children: [
+              El({
+                element: "div",
+                className: "flex items-center gap-3",
+                children: [
+                  El({
+                    element: "img",
+                    src: "location.png",
+                    className: "w-5 h-5",
+                  }),
+                  El({
+                    element: "div",
+                    children: [
+                      El({
+                        element: "p",
+                        innerText:
+                          selectedAddress?.label || "No address selected",
+                        className: "text-sm font-semibold",
+                      }),
+                      El({
+                        element: "p",
+                        innerText: selectedAddress?.detail || "",
+                        className: "text-xs text-gray-500",
+                      }),
+                    ],
+                  }),
+                ],
+              }),
+              El({
+                element: "img",
+                src: "pen.png", // آیکون فلش
+                className: "w-4 h-4",
+              }),
+            ],
+            eventListener: [
+              {
+                event: "click",
+                callback: () => router.navigate("/shipping"),
+              },
+            ],
           }),
         ],
       })
@@ -192,25 +251,23 @@ export async function CheckoutPage() {
           El({
             element: "span",
             innerText: label,
-            className: "text-sm text-gray-400", // همه خاکستری
+            className: "text-sm text-gray-400",
           }),
           El({
             element: "span",
             innerText: value,
-            className: "text-sm text-gray-400", // همه خاکستری
+            className: "text-sm text-gray-400",
           }),
         ],
       });
     }
 
-    // تابع بررسی کد تخفیف
     function getDiscountRate(code) {
       if (code === "OFF30") return 0.3;
       if (code === "OFF10") return 0.1;
       return 0;
     }
 
-    // فقط یک بار تعریف شده
     function renderSummary() {
       const old = document.getElementById("summary-box");
       if (old) old.remove();
@@ -240,10 +297,8 @@ export async function CheckoutPage() {
       );
     }
 
-    // اولین بار جمع کل رو نشون بده
     renderSummary();
 
-    // دکمه ادامه
     const continueButton = El({
       element: "button",
       innerText: "Continue to Payment ->",

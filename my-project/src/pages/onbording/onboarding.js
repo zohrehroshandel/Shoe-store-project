@@ -1,18 +1,25 @@
-import { El } from "../../utils/el"; 
-// تابع El برای ساخت المنت‌های HTML استفاده می‌شه (به جای document.createElement)
+import { El } from "../../utils/el";
+import { slides } from "./slides";
+import { router } from "../../utils/router";
 
-import { slides } from "./slides"; 
-// آرایه‌ی همه اسلایدهای انبوردینگ رو از فایل slides.js میاریم
-
-// تابع اصلی صفحه‌ی انبوردینگ
 export function OnboardingPage(params) {
-  // از پارامترهای مسیر (route params) مقدار step رو می‌گیریم و به عدد تبدیل می‌کنیم
-  // مثلا اگر مسیر /onboarding/3 باشه، params.step میشه "3" و اینجا تبدیل به عدد 3 میشه
+  // فلگ رو از localStorage بخون
+  const skipOnboarding = localStorage.getItem("skipOnboarding") === "true";
+
+  // اگر فلگ ست شده باشه → مستقیم برو به home
+  if (skipOnboarding) {
+    router.navigate("/home");
+    return El({
+      element: "div",
+      innerText: "Redirecting to Home...",
+    });
+  }
+
+  // گرفتن شماره اسلاید از پارامتر مسیر
   const step = parseInt(params?.step);
 
-  // بررسی می‌کنیم آیا step عدد معتبر هست و اسلایدی با اون شماره وجود داره
+  // اگر step معتبر بود، همون اسلاید رو برگردون
   if (!isNaN(step) && slides[step]) {
-    // اگر معتبر بود، همون اسلاید رو برگردون
     return slides[step];
   }
 

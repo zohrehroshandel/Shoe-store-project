@@ -100,7 +100,7 @@ export async function CartPage() {
 			element: "div",
 			className:
 				"fixed bottom-12 left-0 right-0 bg-white p-10 flex justify-between items-center z-30",
-			// 👆 bottom-12 یعنی حدود 48px بالاتر از کف صفحه قرار می‌گیره
+		
 			children: [
 				El({
 					element: "div",
@@ -453,8 +453,8 @@ export async function CartPage() {
 					element: "div",
 					className: "grid grid-cols-5 text-center py-2 text-xs text-gray-700",
 					children: [
-						navIcon("home.png", "Home", () => router.navigate("/home")),
-						navIcon("cart.png", "Cart", () => router.navigate("/cart")),
+						navIcon("homegray.svg", "Home", () => router.navigate("/home")),
+						navIcon("cartblack.png", "Cart", () => router.navigate("/cart")),
 						navIcon("orders.png", "Orders", () => router.navigate("/orders")),
 						navIcon("wallet.png", "Wallet", () => router.navigate("/wallet")),
 						navIcon("profile.png", "Profile", () =>

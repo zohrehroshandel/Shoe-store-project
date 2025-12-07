@@ -5,13 +5,13 @@ import { store } from "../../utils/store.js";
 // آیکون‌ها
 const userIcon = El({
   element: "img",
-  src: "email.png",
+  src: "emailgray.svg",
   className: "w-5 h-5 absolute left-3 top-2.5",
 });
 
 const lockIcon = El({
   element: "img",
-  src: "password.png",
+  src: "lockgray.svg",
   className: "w-5 h-5 absolute left-3 top-2.5",
 });
 
@@ -41,8 +41,8 @@ const passwordInput = El({
 
 // آیکون چشم
 let isVisible = false;
-const eyeOpenIcon = El({ element: "img", src: "see.png", className: "w-5 h-5" });
-const eyeClosedIcon = El({ element: "img", src: "dontsee.png", className: "w-5 h-5" });
+const eyeOpenIcon = El({ element: "img", src: "seeblack.svg", className: "w-5 h-5" });
+const eyeClosedIcon = El({ element: "img", src: "eyecloseblack.svg", className: "w-5 h-5" });
 
 const togglePasswordBtn = El({
   element: "button",
@@ -74,7 +74,7 @@ const signupBtn = El({
   disabled: true,
   innerText: "Signup",
   className:
-    "fixed bottom-6 left-1/2 -translate-x-1/2 w-[90%] max-w-sm py-2 rounded-full bg-gray-300 text-gray-500 cursor-not-allowed",
+    "fixed bottom-6 left-1/2 -translate-x-1/2 w-[90%] max-w-sm py-2 rounded-full bg-gray-500 text-white cursor-not-allowed",
   eventListener: [
     {
       event: "click",
@@ -104,7 +104,7 @@ const signupBtn = El({
 
             if (data.token) {
               localStorage.setItem("authToken", data.token);
-              localStorage.setItem("isLoggedIn", "true"); // 👈 فلگ لاگین
+              localStorage.setItem("isLoggedIn", "true"); // فلگ لاگین
               store.setState("currentUser", { username: payload.username });
               store.setState("isLoggedIn", true);
               router.navigate("/home");
@@ -119,9 +119,16 @@ const signupBtn = El({
   ],
 });
 
-// فعال‌سازی دکمه
+// فعال‌سازی دکمه + تغییر رنگ آیکون‌ها
 const checkValid = () => {
-  const isValid = usernameInput.value.trim() && passwordInput.value.trim();
+  const usernameFilled = usernameInput.value.trim();
+  const passwordFilled = passwordInput.value.trim();
+  const isValid = usernameFilled && passwordFilled;
+
+  // تغییر رنگ آیکون‌ها
+  userIcon.src = usernameFilled ? "emailblack.svg" : "emailgray.svg";
+  lockIcon.src = passwordFilled ? "lockblack.svg" : "lockgray.svg";
+
   signupBtn.disabled = !isValid;
   signupBtn.className = isValid
     ? "fixed bottom-6 left-1/2 -translate-x-1/2 w-[90%] max-w-sm py-2 rounded-full bg-black text-white"
@@ -134,9 +141,10 @@ passwordInput.addEventListener("input", checkValid);
 // لینک Login
 const loginLink = El({
   element: "a",
-  innerText: "Already have an account? Login",
+  innerText: "Login",
   href: "/login",
-  className: "block text-center text-gray-800 text-sm mt-4 no-underline hover:text-black",
+  className:
+    "block text-center text-8 font-medium mt-4 no-underline hover:text-black",
   dataset: { link: true },
   eventListener: [
     {
